@@ -1,0 +1,660 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>معهد العمارة | The Architecture Institute</title>
+<meta name="description" content="جامعة خاصة مفتوحة للعمارة: منهج من عشرة مستويات، مقررات وكتب مفحوصة الروابط، مدرسة رسم، ومسابقات وفرص مُتحقق من شروطها. An independent open architecture study programme.">
+<style>
+:root {
+    --page: #f6f3ee;
+    --card: #ffffff;
+    --ink: #211d19;
+    --ink2: #6e675f;
+    --hair: #e4ddd2;
+    --accent: #7a4a21;
+    --accent-soft: #f3e9de;
+    --note-bg: #eef2f6;
+    --note-edge: #b9c9d8;
+    --warn-bg: #fbf3e2;
+    --warn-edge: #dfc793;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; }
+body {
+    background: var(--page);
+    color: var(--ink);
+    font-family: Tahoma, "Segoe UI", "Noto Naskh Arabic", "Noto Sans Arabic", Arial, sans-serif;
+    font-size: 15.5px;
+    line-height: 1.75;
+}
+.wrap { max-width: 880px; margin: 0 auto; padding: 24px 16px 72px; }
+a { color: var(--accent); }
+a.ext { word-break: break-word; }
+a.ext.small { font-size: 12.5px; }
+h1 { font-size: 30px; margin: 8px 0 6px; line-height: 1.3; }
+.intro { color: var(--ink2); margin: 0 0 6px; max-width: 62ch; }
+.fact { color: var(--ink2); font-size: 13px; margin: 0 0 12px; }
+.langsw { margin: 4px 0 10px; display: flex; gap: 8px; }
+.langbtn {
+    font: inherit; padding: 6px 16px; border-radius: 999px; cursor: pointer;
+    border: 1px solid var(--hair); background: var(--card); color: var(--ink2);
+}
+.langbtn.on { background: var(--ink); color: #fff; border-color: var(--ink); }
+nav.ai-nav {
+    display: flex; flex-wrap: wrap; gap: 2px 18px;
+    border-bottom: 1px solid var(--hair); margin: 6px 0 8px; padding-bottom: 2px;
+}
+nav.ai-nav a { padding: 10px 0; color: var(--ink2); text-decoration: none; font-size: 14.5px; }
+nav.ai-nav a[aria-current="page"] { color: var(--ink); font-weight: 700; box-shadow: inset 0 -2px 0 var(--ink); }
+@media (max-width: 600px) { nav.ai-nav a { display: inline-flex; align-items: center; min-height: 44px; } }
+.g {
+    background: var(--card); border: 1px solid var(--hair); border-radius: 14px;
+    padding: 16px 18px; margin: 16px 0;
+}
+.gl { color: var(--accent); font-size: 13px; font-weight: 700; margin: 0 0 4px; letter-spacing: .01em; }
+.gh { font-size: 20px; margin: 2px 0 10px; line-height: 1.45; }
+.g .g { background: #fcfaf6; }
+.h2 { font-weight: 700; margin: 16px 0 8px; }
+p { margin: 10px 0; }
+.rows { margin: 8px 0; }
+.row {
+    display: flex; gap: 12px; align-items: baseline;
+    padding: 9px 0; border-top: 1px dashed var(--hair);
+}
+.row:first-child { border-top: 0; }
+.num { color: var(--accent); font-weight: 700; min-width: 22px; text-align: center; }
+.rbody { display: flex; flex-direction: column; gap: 1px; min-width: 0; }
+.rname { font-weight: 600; }
+.rdetail { color: var(--ink2); font-size: 13.5px; }
+.val {
+    margin-inline-start: auto; white-space: nowrap; font-size: 12px; color: var(--ink2);
+    border: 1px solid var(--hair); border-radius: 999px; padding: 2px 10px; background: #faf7f1;
+}
+.val.known { color: #1e5e34; border-color: #bfe0cb; background: #eef7f0; }
+.row.check { cursor: pointer; align-items: flex-start; }
+.row.check input { width: 19px; height: 19px; margin-top: 4px; accent-color: var(--accent); flex: none; }
+.row.check.done .rname { text-decoration: line-through; color: var(--ink2); }
+.facts { margin: 8px 0; }
+.fact { display: flex; gap: 10px; padding: 7px 0; border-top: 1px dashed var(--hair); }
+.fact:first-child { border-top: 0; }
+.fact dt { flex: none; width: 150px; color: var(--ink2); font-size: 13px; font-weight: 700; padding-top: 2px; }
+.fact dd { margin: 0; min-width: 0; }
+@media (max-width: 600px) { .fact { flex-direction: column; gap: 0; } .fact dt { width: auto; } }
+.co { border: 1px solid; border-radius: 10px; padding: 10px 14px; margin: 10px 0; }
+.co-note { background: var(--note-bg); border-color: var(--note-edge); }
+.co-warning { background: var(--warn-bg); border-color: var(--warn-edge); }
+.co-t { font-weight: 700; margin: 0 0 2px; font-size: 14px; }
+.co-b p { margin: 4px 0; }
+.fld label { font-weight: 600; }
+select, input[type="search"], textarea {
+    font: inherit; color: var(--ink); background: #fff;
+    border: 1px solid var(--hair); border-radius: 10px; padding: 8px 12px;
+}
+textarea { width: 100%; }
+input[type="search"] { width: 100%; }
+.filters { display: flex; flex-wrap: wrap; gap: 14px; margin: 8px 0; }
+.filters label { font-weight: 600; display: flex; align-items: center; gap: 8px; }
+.btn {
+    font: inherit; font-weight: 700; cursor: pointer;
+    background: var(--accent); color: #fff; border: 1px solid var(--accent);
+    border-radius: 10px; padding: 10px 20px;
+}
+.btn:hover { filter: brightness(1.08); }
+.hint { color: var(--ink2); font-size: 13.5px; }
+.plink { margin: 6px 0; }
+.bul { margin: 8px 0; padding-inline-start: 22px; }
+.bul li { margin: 4px 0; }
+ul.bul { list-style: disc; }
+.news-d { margin: 0; }
+.rating { min-width: 56px; }
+footer { margin-top: 28px; border-top: 1px solid var(--hair); padding-top: 12px; color: var(--ink2); font-size: 13px; }
+
+</style>
+</head>
+<body>
+<div class="wrap" id="app"><noscript>This site needs JavaScript. هذا الموقع يحتاج JavaScript.</noscript></div>
+<script>window.AI_DATA = {"VERIFIED_ON":"26 Nov 2026","VERIFIED_AR":"٢٦ نوفمبر ٢٠٢٦","notionCurriculum":"https://app.notion.com/p/Global-Architecture-University-40b5d8b501d081b8b962cabd62f05508","levels":[{"n":1,"title":{"ar":"أسس العمارة","en":"Foundations of Architecture"},"focus":{"ar":"مدخل إلى العمارة، التصميم الأساسي، الرسم الحر، الهندسة، التمثيل البصري","en":"Introduction to architecture, basic design, freehand drawing, geometry, visual representation"},"project":{"ar":"دفتر رسم لخمسين عنصراً يومياً، ثلاثون تكويناً، تحليل عشرة مبانٍ، جناح صغير ٢٠ إلى ٣٠ م²، ماكيت ورقي","en":"Sketchbook of 50 everyday objects, 30 compositions, analysis of 10 buildings, a 20 to 30 m² pavilion, a paper model"},"sources":[{"label":"MIT 4.111 Introduction to Architecture & Environmental Design","href":"https://ocw.mit.edu/courses/4-111-introduction-to-architecture-environmental-design-spring-2014/"},{"label":"MIT 4.101 Experiencing Architecture Studio","href":"https://ocw.mit.edu/courses/4-101-experiencing-architecture-studio-spring-2003/"}]},{"n":2,"title":{"ar":"الرسم والتمثيل المعماري","en":"Architectural Drawing & Representation"},"focus":{"ar":"الرسم المعماري، الإسقاط المتعامد، المنظور، صناعة الماكيت، التمثيل الرقمي","en":"Architectural graphics, orthographic projection, perspective, model making, digital representation"},"project":{"ar":"مسقط بمقياس ١:١٠٠، واجهة وقطاع، منظوران، لوحة تحليلية، ماكيت مطابق للرسومات","en":"A 1:100 plan, elevation and section, two perspectives, an analysis board, a model that matches the drawings"},"sources":[{"label":"MIT 4.500 Introduction to Design Computing","href":"https://ocw.mit.edu/courses/4-500-introduction-to-design-computing-fall-2008/"},{"label":"MIT OCW search: architectural drawing","href":"https://ocw.mit.edu/search/?q=architectural%20drawing"}]},{"n":3,"title":{"ar":"تاريخ ونظرية العمارة","en":"History & Theory of Architecture"},"focus":{"ar":"تاريخ العمارة العالمي، العمارة الإسلامية، العمارة الأفريقية والنوبية، الحداثة، النظرية المعاصرة","en":"Global history, Islamic architecture, African and Nubian architecture, modernism, contemporary theory"},"project":{"ar":"خط زمني عالمي، مقارنة بين مصر القديمة والعمارة الإسلامية، بحث ٢٥٠٠ إلى ٣٠٠٠ كلمة عن العمارة النوبية والسودانية","en":"A global timeline, a comparison of ancient Egypt and Islamic architecture, a 2,500 to 3,000 word paper on Nubian and Sudanese architecture"},"sources":[{"label":"MIT 4.605 History and Theory of Architecture","href":"https://ocw.mit.edu/courses/4-605-introduction-to-the-history-and-theory-of-architecture-spring-2012/"},{"label":"MIT 4.614 Religious Architecture and Islamic Cultures","href":"https://ocw.mit.edu/courses/4-614-religious-architecture-and-islamic-cultures-fall-2002/"},{"label":"MIT 4.615 The Architecture of Cairo","href":"https://ocw.mit.edu/courses/4-615-the-architecture-of-cairo-spring-2002/"}]},{"n":4,"title":{"ar":"استوديو التصميم المعماري ١","en":"Architectural Design Studio I"},"focus":{"ar":"الفراغ والشكل، المقياس الإنساني، البرنامج، تحليل الموقع، تطوير الفكرة","en":"Space and form, human scale, programming, site analysis, concept development"},"project":{"ar":"مركز مجتمعي صغير ٣٠٠ إلى ٥٠٠ م²: برنامج، تحليل موقع، مخططات، ماكيت، عرض نهائي","en":"A 300 to 500 m² community centre: brief, site analysis, drawings, model, final presentation"},"sources":[{"label":"MIT 4.104 Architecture Studio: Intentions (2005)","href":"https://ocw.mit.edu/courses/4-104-architecture-studio-intentions-spring-2005/"}]},{"n":5,"title":{"ar":"الإنشاء وتقنيات البناء","en":"Structures & Building Technology"},"focus":{"ar":"مواد البناء، نظم الإنشاء، ميكانيكا المنشآت، تفاصيل البناء","en":"Building materials, construction systems, structural mechanics, building details"},"project":{"ar":"مقارنة عشر مواد، نموذج جسر بأعواد خشبية واختباره، تحليل النظام الإنشائي لمبنى قائم، تفاصيل حائط وأساس وسقف ونافذة","en":"Compare ten materials, test a small popsicle-stick bridge, analyse a real building structure, detail a wall, foundation, roof and window"},"sources":[{"label":"MIT 4.401 Introduction to Building Technology","href":"https://ocw.mit.edu/courses/4-401-introduction-to-building-technology-spring-2006/"},{"label":"MIT 4.440 Basic Structural Design","href":"https://ocw.mit.edu/courses/4-440-basic-structural-design-spring-2009/"}]},{"n":6,"title":{"ar":"التصميم البيئي والمستدام","en":"Environmental & Sustainable Design"},"focus":{"ar":"فيزياء المباني، الراحة الحرارية، الشمس، الإضاءة الطبيعية، التهوية، الصوتيات، التصميم السلبي","en":"Building physics, thermal comfort, solar design, daylight, ventilation, acoustics, passive design"},"project":{"ar":"منزل لمناخ حار وجاف مع تحليل الشمس والرياح والظل والكتلة الحرارية والمواد المحلية","en":"A house for a hot dry climate: sun, wind, shade, thermal mass and local materials"},"sources":[{"label":"MIT 4.401 Introduction to Building Technology","href":"https://ocw.mit.edu/courses/4-401-introduction-to-building-technology-spring-2006/"},{"label":"TU Delft OpenCourseWare","href":"https://ocw.tudelft.nl/"}]},{"n":7,"title":{"ar":"التصميم والتخطيط الحضري","en":"Urban Design & Planning"},"focus":{"ar":"التصميم الحضري، المورفولوجيا، النقل، الإسكان، الفضاء العام، استعمالات الأراضي","en":"Urban design, morphology, transport, housing, public space, land use"},"project":{"ar":"تحليل حي سكني، خريطة استعمالات الأراضي، ساحة عامة، إعادة تصور منطقة متدهورة، مخطط عام مصغر","en":"Analyse a neighbourhood, land-use map, a public square, re-imagine a declining area, a small masterplan"},"sources":[{"label":"MIT 4.241J Theory of City Form","href":"https://ocw.mit.edu/courses/4-241j-theory-of-city-form-spring-2013/"},{"label":"MIT 4.175 Case Studies in City Form","href":"https://ocw.mit.edu/courses/4-175-case-studies-in-city-form-fall-2005/"}]},{"n":8,"title":{"ar":"عمارة المناظر الطبيعية والبيئة","en":"Landscape Architecture & Ecology"},"focus":{"ar":"تخطيط المواقع، البيئة، تصميم الزراعة، التصميم الحضري الحساس للمياه","en":"Site planning, ecology, planting design, water-sensitive urban design"},"project":{"ar":"حديقة عامة، مساحة خضراء في حي كثيف، حديقة مقاومة للجفاف، حديقة نيلية","en":"A public park, a green space in a dense district, a drought-tolerant garden, a Nile garden"},"sources":[{"label":"TU Delft OpenCourseWare","href":"https://ocw.tudelft.nl/"},{"label":"MIT 4.111 Architecture & Environmental Design","href":"https://ocw.mit.edu/courses/4-111-introduction-to-architecture-environmental-design-spring-2014/"}]},{"n":9,"title":{"ar":"البحث المعماري والتخصص","en":"Architectural Research & Specialization"},"focus":{"ar":"مناهج البحث، الكتابة الأكاديمية، الحفاظ، دراسات الإسكان، العمارة المحلية والإسلامية، السياسات الحضرية","en":"Research methods, academic writing, conservation, housing studies, vernacular and Islamic architecture, urban policy"},"project":{"ar":"بحث علمي كامل. المسار المقترح: الإسكان المتكيف مع المناخ والخصوصية والثقافة المحلية في السودان","en":"A full research paper. Suggested track: housing adapted to climate, privacy and local culture in Sudan"},"sources":[{"label":"MIT 4.273 Introduction to Design Inquiry (graduate level)","href":"https://ocw.mit.edu/courses/4-273-introduction-to-design-inquiry-fall-2001/"},{"label":"Footprint journal (TU Delft, open access)","href":"https://journals.open.tudelft.nl/footprint"}]},{"n":10,"title":{"ar":"التصميم المتكامل ومشروع التخرج","en":"Integrated Design & Graduation Project"},"focus":{"ar":"تصميم متقدم، ممارسة مهنية، إدارة المشاريع، المواصفات، الـ Portfolio","en":"Advanced design, professional practice, project management, specifications, portfolio"},"project":{"ar":"مركز تنمية مجتمعية وإنتاجية في منطقة سودانية: بحث، برنامج، موقع، مخطط عام، مساقط وقطاعات وواجهات، ماكيت، لوحات، Portfolio","en":"A community and productive development centre in a Sudanese region: research, programme, site, masterplan, drawings, model, boards, portfolio"},"sources":[{"label":"MIT 4.501 Architectural Construction and Computation","href":"https://ocw.mit.edu/courses/4-501-architectural-construction-and-computation-fall-2005/"}]}],"courses":[{"id":1,"title":"Introduction to Architecture & Environmental Design","provider":"MIT OpenCourseWare (4.111)","level":"Undergraduate","subject":"Foundations","cost":"Free","access":"Open course materials; no certificate or credit from OCW","href":"https://ocw.mit.edu/courses/4-111-introduction-to-architecture-environmental-design-spring-2014/","checked":"ok","quality":"A","note":"Entry point for the whole programme. Instructor on the course page: Lorena Bello Gomez (Spring 2014). Syllabus: one 1.5 hour lecture a week plus studio sessions.","levelIds":[1,8]},{"id":2,"title":"Experiencing Architecture Studio","provider":"MIT OpenCourseWare (4.101)","level":"Undergraduate","subject":"Design studio","cost":"Free","access":"Open course materials; no certificate or credit from OCW","href":"https://ocw.mit.edu/courses/4-101-experiencing-architecture-studio-spring-2003/","checked":"ok","quality":"A","note":"Space, perception and first design exercises.","levelIds":[1]},{"id":3,"title":"Architecture Studio: Intentions","provider":"MIT OpenCourseWare (4.104)","level":"Undergraduate","subject":"Design studio","cost":"Free","access":"Open course materials; no certificate or credit from OCW","href":"https://ocw.mit.edu/courses/4-104-architecture-studio-intentions-spring-2005/","checked":"ok","quality":"A","note":"Studio brief that supports the Level 4 community centre. A 2004 version also exists.","levelIds":[4]},{"id":4,"title":"Introduction to Design Computing","provider":"MIT OpenCourseWare (4.500)","level":"Undergraduate","subject":"Digital representation","cost":"Free","access":"Open course materials; no certificate or credit from OCW","href":"https://ocw.mit.edu/courses/4-500-introduction-to-design-computing-fall-2008/","checked":"ok","quality":"A","note":"Digital tools for drawing and modelling.","levelIds":[2]},{"id":5,"title":"Architectural Construction and Computation","provider":"MIT OpenCourseWare (4.501)","level":"Undergraduate","subject":"Construction and computation","cost":"Free","access":"Open course materials; no certificate or credit from OCW","href":"https://ocw.mit.edu/courses/4-501-architectural-construction-and-computation-fall-2005/","checked":"ok","quality":"A","note":"Link between construction logic and computation.","levelIds":[10]},{"id":6,"title":"Introduction to the History and Theory of Architecture","provider":"MIT OpenCourseWare (4.605)","level":"Undergraduate","subject":"History and theory","cost":"Free","access":"Open course materials; no certificate or credit from OCW","href":"https://ocw.mit.edu/courses/4-605-introduction-to-the-history-and-theory-of-architecture-spring-2012/","checked":"ok","quality":"A","note":"Core global history survey.","levelIds":[3]},{"id":7,"title":"Religious Architecture and Islamic Cultures","provider":"MIT OpenCourseWare (4.614)","level":"Undergraduate","subject":"Islamic architecture","cost":"Free","access":"Open course materials; no certificate or credit from OCW","href":"https://ocw.mit.edu/courses/4-614-religious-architecture-and-islamic-cultures-fall-2002/","checked":"ok","quality":"A","note":"Islamic architecture in its cultural setting.","levelIds":[3]},{"id":8,"title":"The Architecture of Cairo","provider":"MIT OpenCourseWare (4.615)","level":"Undergraduate","subject":"Islamic and regional architecture","cost":"Free","access":"Open course materials; no certificate or credit from OCW","href":"https://ocw.mit.edu/courses/4-615-the-architecture-of-cairo-spring-2002/","checked":"ok","quality":"A","note":"A nearby historic city studied in depth.","levelIds":[3]},{"id":9,"title":"Introduction to Building Technology","provider":"MIT OpenCourseWare (4.401)","level":"Undergraduate","subject":"Construction and environment","cost":"Free","access":"Open course materials; no certificate or credit from OCW","href":"https://ocw.mit.edu/courses/4-401-introduction-to-building-technology-spring-2006/","checked":"ok","quality":"A","note":"Used in both Level 5 and Level 6.","levelIds":[5,6]},{"id":10,"title":"Basic Structural Design","provider":"MIT OpenCourseWare (4.440)","level":"Undergraduate","subject":"Structures","cost":"Free","access":"Open course materials; no certificate or credit from OCW","href":"https://ocw.mit.edu/courses/4-440-basic-structural-design-spring-2009/","checked":"ok","quality":"A","note":"Structures for architects.","levelIds":[5]},{"id":11,"title":"Theory of City Form","provider":"MIT OpenCourseWare (4.241J)","level":"Graduate","subject":"Urbanism","cost":"Free","access":"Open course materials; no certificate or credit from OCW","href":"https://ocw.mit.edu/courses/4-241j-theory-of-city-form-spring-2013/","checked":"ok","quality":"A","note":"Graduate level. Read after Levels 3 and 4.","levelIds":[7]},{"id":12,"title":"Case Studies in City Form","provider":"MIT OpenCourseWare (4.175)","level":"Graduate","subject":"Urbanism","cost":"Free","access":"Open course materials; no certificate or credit from OCW","href":"https://ocw.mit.edu/courses/4-175-case-studies-in-city-form-fall-2005/","checked":"ok","quality":"A","note":"Graduate level. Case studies of cities.","levelIds":[7]},{"id":13,"title":"Introduction to Design Inquiry","provider":"MIT OpenCourseWare (4.273)","level":"Graduate","subject":"Research methods","cost":"Free","access":"Open course materials; no certificate or credit from OCW","href":"https://ocw.mit.edu/courses/4-273-introduction-to-design-inquiry-fall-2001/","checked":"ok","quality":"A","note":"Graduate level. Use for Level 9 research method ideas.","levelIds":[9]},{"id":14,"title":"AI in Architectural Design: Introduction","provider":"TU Delft Learning for Life","level":"Not stated on page","subject":"AI and computational design","cost":"Not checked","access":"Check the course page for price and certificate terms","href":"https://learningforlife.tudelft.nl/ai-in-architectural-design-introduction/","checked":"ok","quality":"A","note":"Page opened and answered. Cost and dates were not read, so confirm before enrolling.","levelIds":[]},{"id":15,"title":"The Architectural Imagination","provider":"HarvardX / Harvard Online","level":"Not stated here","subject":"Architectural history and theory","cost":"Not checked","access":"Check Harvard Online for current format and fees","href":"https://harvardonline.harvard.edu/course/architectural-imagination","checked":"blocked","quality":"A","note":"The site rate-limited my automated check. Open it yourself to confirm it is still offered.","levelIds":[3]},{"id":16,"title":"Sustainable Housing Design","provider":"TU Delft Learning for Life","level":"Not stated on page","subject":"Housing and sustainability","cost":"Not checked","access":"Check the course page for price and certificate terms","href":"https://learningforlife.tudelft.nl/sustainable-housing-design/","checked":"ok","quality":"A","note":"Relevant to the Sudan housing track. Page opened; price not read.","levelIds":[6,9]},{"id":17,"title":"Sustainable Urban Land Use Planning","provider":"UN SDG:Learn","level":"Not stated on page","subject":"Urban planning","cost":"Not checked","access":"UN SDG:Learn course page","href":"https://www.unsdglearn.org/courses/sustainable-urban-land-use-planning/","checked":"ok","quality":"A","note":"Useful for land use and urban policy. Page opened; terms not read.","levelIds":[7]},{"id":18,"title":"Cities and Climate Change","provider":"UN SDG:Learn","level":"Not stated on page","subject":"Climate and cities","cost":"Not checked","access":"UN SDG:Learn course page","href":"https://www.unsdglearn.org/courses/cities-and-climate-change/","checked":"ok","quality":"A","note":"Page opened; terms not read.","levelIds":[6,7]}],"books":[{"id":1,"title":"Architecture: Form, Space, and Order","author":"Francis D.K. Ching","subject":"Design fundamentals","group":"Essential beginner","why":"The standard first book on form, space and order.","access":"Not open access. Borrow from a library or buy. Check the Internet Archive lending library for a legal borrow."},{"id":2,"title":"Architectural Graphics","author":"Francis D.K. Ching","subject":"Drawing","group":"Essential beginner","why":"Teaches plans, sections, elevations and axonometrics.","access":"Not open access. Library or purchase."},{"id":3,"title":"Design Drawing","author":"Francis D.K. Ching","subject":"Drawing","group":"Design references","why":"Freehand drawing as a design tool.","access":"Not open access. Library or purchase."},{"id":4,"title":"Building Construction Illustrated","author":"Francis D.K. Ching","subject":"Construction","group":"Technical references","why":"Visual reference for construction systems.","access":"Not open access. Library or purchase."},{"id":5,"title":"A Global History of Architecture","author":"Ching, Jarzombek and Prakash","subject":"History","group":"Undergraduate core","why":"Global survey that does not centre on Europe.","access":"Not open access. Library or purchase."},{"id":6,"title":"Introduction to Architectural Science","author":"Szokolay","subject":"Environmental design","group":"Climate and sustainability","why":"Thermal comfort, light and sound for design decisions.","access":"Not open access. Library or purchase."},{"id":7,"title":"Modern Architecture: A Critical History","author":"Kenneth Frampton","subject":"Theory","group":"Advanced theory","why":"The standard critical history of modern architecture.","access":"Not open access. Library or purchase."},{"id":8,"title":"Architecture of the Islamic World","author":"George Michell","subject":"Islamic architecture","group":"African and Islamic architecture","why":"Broad survey that supports Track B.","access":"Not open access. Library or purchase."}],"openBookSources":[{"label":"MIT Press Open Architecture and Urban Studies","href":"https://mitp-arch.mitpress.mit.edu/","checked":"blocked","note":"Open-access academic books on history, housing and urbanism. Site refused an automated check; open it directly."},{"label":"TU Delft Open Books: Architecture","href":"https://books.open.tudelft.nl/home/catalog/category/arch","checked":"ok","note":"Free books on architecture and the built environment."},{"label":"Internet Archive","href":"https://archive.org/","checked":"ok","note":"Digital lending. Use only titles that the Archive lets you borrow or read under its rights terms."},{"label":"Footprint (TU Delft journal)","href":"https://journals.open.tudelft.nl/footprint","checked":"ok","note":"Open-access journal for architecture and the built environment."}],"competitions":[{"id":1,"name":"Architecture Student Contest 2027 (Madrid task)","organizer":"Saint-Gobain","href":"https://architecture-student-contest.saint-gobain.com/edition-2027-madrid","dates":"International stage 14 to 16 June 2027, Madrid","eligibility":"The page says universities take part and hold a national stage first. I did not find whether a student studying alone can enter.","fit":"Sustainable design with real site documents. Good practice even if you cannot enter. Judging criteria include the use of Saint-Gobain products.","checked":"Read 26 Nov 2026"},{"id":2,"name":"2027 Design for Freedom Competition","organizer":"ACSA with Grace Farms","href":"https://www.acsa-arch.org/competitions/2027-design-for-freedom-competition/","dates":"Registration 7 April 2027. Submission 2 June 2027. Winners fall 2027.","deadlineISO":"2027-04-07","eligibility":"Described as a student competition, individual or team, for the 2026-2027 academic year. Faculty sponsors receive prizes, so a faculty sponsor is likely needed. Confirm on the official page.","fit":"Materials research and ethics. $14,000 total prizes (first place $5,000 for students).","checked":"Read 26 Nov 2026"},{"id":3,"name":"Prix W 2027","organizer":"Prix W","href":"https://prixw.com/eng2027","dates":"Not read. See the official page.","eligibility":"Addressed to students and young architects. Details not read.","fit":"The 2027 brief looks at the Château d’If, Mediterranean heritage. Confirm dates and rules on the page.","checked":"Search result only, not opened"}],"events":[{"id":1,"name":"World Urban Forum 13 (WUF13)","dateISO":"2026-05-22","dateText":"17 to 22 May 2026","city":"Baku, Azerbaijan","href":"https://wuf.unhabitat.org/practical-info","note":"UN-Habitat forum. Theme: Housing the world. Already held. Read the key messages and media kit for housing policy."},{"id":2,"name":"UIA World Congress of Architects, Barcelona","dateISO":"2026-07-02","dateText":"28 June to 2 July 2026","city":"Barcelona, Spain","href":"https://www.uia-architectes.org/en/events/world-congresses-of-architects/barcelona-2026/","note":"Already held. Declaration and handover documents are on the page."},{"id":3,"name":"World Architecture Festival 2026","dateISO":"2026-11-20","dateText":"18 to 20 November 2026","city":"Fort Lauderdale, Florida, USA","href":"https://world-architects.com/en/events/world-architecture-festival-2026","note":"Just ended. Live-judged awards; finalists are a good source of case studies."},{"id":4,"name":"Architecture Student Contest 2027, international stage","dateISO":"2027-06-16","dateText":"14 to 16 June 2027","city":"Madrid, Spain","href":"https://architecture-student-contest.saint-gobain.com/edition-2027-madrid","note":"Final stage of the Saint-Gobain contest."},{"id":5,"name":"UIA World Congress of Architects, Beijing","dateISO":"2029-06-21","dateText":"18 to 21 June 2029","city":"Beijing, China","href":"https://www.uia-architectes.org/en/events/world-congresses-of-architects/beijing-2029/","note":"Theme: Back to Balance. Elected host city in 2023."}],"opportunities":[{"id":1,"name":"UN-Habitat internships (example: Data analytics intern, Nairobi)","org":"UN-Habitat","href":"https://unjobshub.org/jobs/28629","status":"Deadline was 26 Nov 2026 (listing on a third-party job board)","level":"Not open to you yet","note":"The listing requires one of: enrolled in a graduate programme, in the final year of a first degree, or a completed degree. Independent study does not count. Check the official UN careers site for future postings."},{"id":2,"name":"UN-Habitat careers page","org":"UN-Habitat","href":"https://unhabitat.org/get-involved/careers","status":"Current page shows only the Junior Professional Officer programme","level":"Not open to you yet","note":"JPO positions are funded by governments and recruited through national JPO programmes. UN-Habitat states it charges no fees at any stage and that applications go only through official UN platforms."}],"journals":[{"name":"Footprint (TU Delft)","href":"https://journals.open.tudelft.nl/footprint","focus":"Architecture theory and the built environment, open access"}],"notionLinks":[{"label":"Global Architecture University (curriculum)","href":"https://app.notion.com/p/Global-Architecture-University-40b5d8b501d081b8b962cabd62f05508"},{"label":"Architecture Student OS","href":"https://app.notion.com/p/Architecture-Student-OS-4025d8b501d081da8970fad87efe7c3b"},{"label":"Architecture Student Library","href":"https://app.notion.com/p/Architecture-Student-Library-4015d8b501d0810a9e47e718731d9618"},{"label":"Architecture Learning Resources","href":"https://app.notion.com/p/Architecture-Learning-Resources-4065d8b501d0810a9080cdb0ec459573"},{"label":"THE ARCHITECTURE DESK","href":"https://app.notion.com/p/THE-ARCHITECTURE-DESK-4105d8b501d081eb880af67a90619b1c"}],"skills":[{"id":"math","ar":"الرياضيات","en":"Mathematics","prep":"Fractions, ratios and scale, then algebra and basic trigonometry. Do 20 minutes a day beside Level 1."},{"id":"tech","ar":"الرسم الفني","en":"Technical drawing","prep":"Line weights, scale, orthographic projection. Redraw one plan a day in LibreCAD or by hand."},{"id":"eng","ar":"مصطلحات الإنجليزية المعمارية","en":"English architecture terms","prep":"Ten terms a day with a sketch beside each. Read one course description in English per week."},{"id":"free","ar":"الرسم الحر","en":"Freehand drawing","prep":"Fifty everyday objects (Level 1 project). One page a day."},{"id":"hist","ar":"تاريخ العمارة","en":"Architectural history","prep":"MIT 4.605 with a weekly timeline entry."},{"id":"write","ar":"الكتابة والبحث","en":"Research writing","prep":"One page summary of a paper per week; add sources to the list."}],"weeklyDrawing":[{"w":1,"ar":"خطوط ثقيلة وخفيفة: صفحة من الخطوط المستقيمة والمنحنية والتظليل","en":"Line quality: a page of straight, curved and shaded lines"},{"w":2,"ar":"رسم عشرة أشياء من المنزل بالملاحظة","en":"Draw ten household objects from observation"},{"w":3,"ar":"الأشكال الهندسية الأساسية والتكوين ثنائي الأبعاد: عشرة تكوينات","en":"Basic solids and 2D composition: ten compositions"},{"w":4,"ar":"منظور بنقطة تلاشي واحدة لغرفة","en":"One-point perspective of a room"},{"w":5,"ar":"مسقط وقطاع وواجهة لغرفة قست أبعادها بنفسك","en":"Plan, section and elevation of a room you measured yourself"},{"w":6,"ar":"ماكيت ورقي لتكوين من التكوينات الثلاثين","en":"Paper model of one of your 30 compositions"},{"w":7,"ar":"منظور بنقطتي تلاشي لمبنى من الشارع","en":"Two-point perspective of a building from the street"},{"w":8,"ar":"تحليل مبنى واحد: مسقط، حركة، ضوء، هيكل","en":"Analyse one building: plan, circulation, light, structure"}],"papers":[{"doi":"10.1080/14616718.2014.908576","title":"Incremental housing as an alternative housing policy: evidence from Greater Khartoum, Sudan","authors":"Gamal M. Hamid, Ahmed A. Mohamed Elhassan","year":2014,"journal":"International Journal of Housing Policy","abstract":"","relevance":"Housing policy for Greater Khartoum. Direct input for Track A and the Level 9 housing paper."},{"doi":"10.1177/095624788900100206","title":"Housing submarkets for the urban poor - the case of Greater Khartoum, the Sudan","authors":"Adil Mustafa Ahmad","year":1989,"journal":"Environment and Urbanization","abstract":"Housing submarkets for the urban poor: the case of Greater Khartoum, the Sudan identifies ten housing submarkets as those most widely used by the city's poorer groups. The city's land classification system is described, as this is a key issue in understanding how these submarkets are shaped. In the three decades after independence, official attitudes have ranged from extensive demolition of squatter settlements under military rule to selective demolition and resettlement in planned peripheral settlements and some upgrading under elected governments. A section of the article describes community efforts to improve living conditions in the ...","relevance":"Older study (1989) of how poorer households get housing in Greater Khartoum. Useful as history of land classification, not current conditions."},{"doi":"10.21608/jur.2006.94431","title":"Community Participation in Housing and Urban Development Evidence from Al-Gireif East, Khartoum, Sudan","authors":"Muna Eltahir","year":2006,"journal":"Journal of Urban Research","abstract":"","relevance":"Community participation in housing in a Khartoum neighbourhood. Relevant to community-led reconstruction (Track C)."},{"doi":"10.52981/fjes.v9i3.697","title":"Residential and Individual Housing Problems in Sudan","authors":"Mohamed Abdulla Nugdalla","year":2021,"journal":"FES Journal of Engineering Sciences","abstract":"One of the main needs for the population of a country is housing. A house is a building that functions as a home for humans ranging from simple dwellings such as rudimentary huts of nomadic tribes to complex structures composed of many systems. Some countries do not address the housing problems and this eventually led to people building houses individually without proper supervision from the authorities. The main aim of this study is to identify the problems faced the owners and developers of the housing in Sudan. The objectives of the study are to identify the problems faced by the house owners who build houses individually in Sudan, to ...","relevance":"Overview of housing problems in Sudan. Good starting survey before narrower papers."},{"doi":"10.1016/j.aej.2016.01.002","title":"Nubian Vernacular architecture & contemporary Aswan buildings’ enhancement","authors":"Ola Ali Mahmoud Bayoumi","year":2018,"journal":"Alexandria Engineering Journal","abstract":"","relevance":"About Nubian vernacular architecture and Aswan in Egypt, not Sudan. Useful for Nubian building tradition (Track B)."},{"doi":"10.1080/0267303032000168586","title":"The reconstruction of housing in Palestine 1993–2000: a case study from the Gaza Strip","authors":"Sultan Barakat, Ghasan Elkahlout, Tim Jacoby","year":2004,"journal":"Housing Studies","abstract":"","relevance":"Housing reconstruction after conflict, Gaza Strip 1993 to 2000. Case for Track C."},{"doi":"10.1108/ijhma-03-2019-0034","title":"Post-conflict housing reconstruction in the Gaza Strip","authors":"Ghassan Elkahlout","year":2019,"journal":"International Journal of Housing Markets and Analysis","abstract":"Purpose The purpose of this paper is to study the feasibility of using the agency-driven housing approach in a post-conflict context. This paper aims to identify the challenges in applying the agency-driven approach within the context of post-conflict housing reconstruction in the Gaza Strip. Design/methodology/approach In this paper, a qualitative research approach was adopted. Semi-structured interviews were conducted with key stakeholders and representatives of project beneficiaries. Secondary data drawn from academic papers, articles, technical reports and media reports were also obtained. Findings The findings support doubts in the ...","relevance":"Agency-driven housing approach in post-conflict Gaza. Case for Track C."}],"assignments":[{"id":"a1","detail":"Level 1 project, 50 objects in total","title":"Sketchbook: draw 5 everyday objects today"},{"id":"a2","detail":"English terminology","title":"Ten new architecture terms with a sketch beside each"},{"id":"a3","detail":"One time, takes 3 minutes","title":"Rate your six foundations on the Tracker page"}],"deadlines":[{"id":"d1","detail":"ACSA and Grace Farms. Confirm eligibility first.","title":"Design for Freedom: registration deadline, 7 April 2027","url":"https://www.acsa-arch.org/competitions/2027-design-for-freedom-competition/"},{"id":"d2","detail":"ACSA and Grace Farms","title":"Design for Freedom: submission deadline, 2 June 2027","url":"https://www.acsa-arch.org/competitions/2027-design-for-freedom-competition/"},{"id":"d3","detail":"Saint-Gobain, Madrid","title":"Architecture Student Contest international stage, 14 to 16 June 2027","url":"https://architecture-student-contest.saint-gobain.com/edition-2027-madrid"}],"reading":[{"id":"r1","detail":"Francis D.K. Ching. Start here.","title":"Architecture: Form, Space, and Order"},{"id":"r2","detail":"Francis D.K. Ching","title":"Architectural Graphics"},{"id":"r3","detail":"Ching, Jarzombek and Prakash","title":"A Global History of Architecture"}],"notes":[{"id":"n1","detail":"Open this row to write what you learned today.","title":"Your first note"}],"levelChecks":[{"id":"lv1","detail":"أسس العمارة","title":"Level 1 Foundations of Architecture"},{"id":"lv2","detail":"الرسم والتمثيل المعماري","title":"Level 2 Architectural Drawing & Representation"},{"id":"lv3","detail":"تاريخ ونظرية العمارة","title":"Level 3 History & Theory of Architecture"},{"id":"lv4","detail":"استوديو التصميم المعماري ١","title":"Level 4 Architectural Design Studio I"},{"id":"lv5","detail":"الإنشاء وتقنيات البناء","title":"Level 5 Structures & Building Technology"},{"id":"lv6","detail":"التصميم البيئي والمستدام","title":"Level 6 Environmental & Sustainable Design"},{"id":"lv7","detail":"التصميم والتخطيط الحضري","title":"Level 7 Urban Design & Planning"},{"id":"lv8","detail":"عمارة المناظر الطبيعية والبيئة","title":"Level 8 Landscape Architecture & Ecology"},{"id":"lv9","detail":"البحث المعماري والتخصص","title":"Level 9 Architectural Research & Specialization"},{"id":"lv10","detail":"التصميم المتكامل ومشروع التخرج","title":"Level 10 Integrated Design & Graduation Project"}],"skillChecks":[{"id":"sk-mathematics","detail":"الرياضيات. Rating 1 to 5: open and write it in the note","title":"Mathematics"},{"id":"sk-technical-drawing","detail":"الرسم الفني. Rating 1 to 5: open and write it in the note","title":"Technical drawing"},{"id":"sk-english-architecture-terms","detail":"مصطلحات الإنجليزية المعمارية. Rating 1 to 5: open and write it in the note","title":"English architecture terms"},{"id":"sk-freehand-drawing","detail":"الرسم الحر. Rating 1 to 5: open and write it in the note","title":"Freehand drawing"},{"id":"sk-architectural-history","detail":"تاريخ العمارة. Rating 1 to 5: open and write it in the note","title":"Architectural history"},{"id":"sk-research-writing","detail":"الكتابة والبحث. Rating 1 to 5: open and write it in the note","title":"Research writing"}],"news":[{"id":"n2","detail":"Region: Sudan. Source: UNHCR joint statement. Why it matters: shows the scale of emergency shelter need and how it depends on funding. https://www.unhcr.org/news/press-releases/unhcr-and-iom-warn-millions-sudan-risk-losing-emergency-shelter-funding-runs","title":"UNHCR and IOM warn millions in Sudan risk losing emergency shelter as funding runs out (6 Nov 2026)"},{"id":"n3","detail":"Region: Morocco, Africa. Source: ZHA (the architects' own announcement, so promotional). 1,821-seat auditorium, 250-seat studio theatre, 7,000-person open-air amphitheatre on the Bouregreg river. https://www.zha.com/media-hub/news/2026-11-20-theatre-royal-de-rabat-photography-by-hufton-crow","title":"Zaha Hadid Architects: Theatre Royal de Rabat completed, the firm's first completed project in Africa (20 Nov 2026)"},{"id":"n4","detail":"Region: Europe. Source: Kanal Brussels press release. A 40,000 sqm museum of modern art and architecture in a former Citroen garage, converted by Atelier Kanal (EM2N, noAarchitecten, Sergison Bates). Good case of adaptive reuse. https://kanal.brussels/en/press/kanal-opens-brussels","title":"Kanal opens in Brussels on 28 Nov 2026 (announced 24 Nov)"},{"id":"n5","detail":"Region: Australia. Source: Infrastructure NSW. Designed by Moreau Kusunoki with Genton and Arup; 18,000+ sqm public and exhibition space. https://www.infrastructure.nsw.gov.au/news/powerhouse-parramatta-officially-opens/","title":"Powerhouse Parramatta museum opened on 7 Nov 2026"},{"id":"n6","detail":"Region: Armenia. Source: ICOMOS. A modernist landmark that may be demolished or partly dismantled. Relevant to your heritage and conservation interest. https://www.icomos.org/news/heritage-alert-zvartnots-international-airport-old-terminal-building-armenia/","title":"ICOMOS Heritage Alert: Zvartnots Airport old terminal, Armenia, at risk of losing protected status (23 Nov 2026)"},{"id":"news-sharjah","detail":"Region: UAE. Source: Sharjah Art Foundation. Almost 10,000 sqm purpose-built facility for conservation, documentation and study. https://www.sharjahart.org/en/press/details/sharjah-art-foundation-opens-new-building-for-its-archive-and-collection","title":"Sharjah Art Foundation opens a new Archive and Collection Building (12 Nov 2026)"},{"id":"news-guggenheim-ad","detail":"Region: UAE. Source: Gulf Construction, relaying Abu Dhabi's Department of Culture and Tourism (promotional). Shaded courtyards and terraces responding to climate. https://gulfconstructiononline.com/ArticleTA/487526/guggenheim-abu-dhabi-reveals-architectural-vision-ahead-of-december-opening","title":"Guggenheim Abu Dhabi, designed by the late Frank Gehry, to open 11 Dec 2026 (26 Nov 2026)"},{"id":"news-gaza-undp","detail":"Region: Gaza. Source: UNDP. Two-year programme aimed at reaching over 300,000 people. Why it matters: a real case of neighbourhood-scale transitional housing and early recovery. https://www.undp.org/papp/press-releases/undp-and-germany-sign-eur-18m-agreement-scale-early-recovery-efforts-gaza","title":"Gaza: UNDP and Germany sign EUR 18M for transitional community neighbourhoods, phase 2 (4 Nov 2026)"},{"id":"news-gaza-iom","detail":"Region: Gaza. Source: IOM report via UN. States UNOSAT found 81% of structures damaged by June 2026, and cites a building collapse on 16 Sep 2026 that killed 21 people. Why it matters: structural assessment and safe-shelter decisions are core humanitarian architecture skills. https://www.un.org/unispal/document/iom-report-4nov26/","title":"Gaza: IOM overview of dangerous war-damaged buildings (published 4 Nov 2026, data to Oct 2026)"},{"id":"news-khartoum-homes","detail":"Region: Sudan. Source: Asharq Al-Awsat via Arab News (journalism, not an official assessment). Reports cement above 120,000 SDG per bag (about USD 11), looted doors, wiring and plumbing, and homes needing rebuilding. Why it matters: shows the material-cost and self-build reality behind your Sudan housing track. https://www.arabnews.com/middle-east/sudanese-families-return-to-khartoum-only-to-find-homes-uninhabitable-3014097","title":"Sudan: families returning to Khartoum find homes uninhabitable, rebuilding costs soaring (26 Nov 2026)"},{"id":"news-note","detail":"Found but pages not opened yet: ArchDaily weekly review (Lisbon Triennale, Herzog & de Meuron Memphis museum), Vitra Geoffrey Bawa exhibition, Al Jazeera Darfur winter shelter piece. They are added once opened.","title":"Not yet verified, not listed"},{"id":"news-sudan-debris","detail":"Region: Sudan. Source: UN in Sudan. Why it matters: debris removal and safe reuse come before any rebuilding in Khartoum, a direct topic for your Sudan track. https://sudan.un.org/en/325936-embassy-japan-sudan-jica-and-un-habitat-collaborate-usd-45-million-project-support-safe","title":"Sudan: Japan, JICA and UN-Habitat start a USD 4.5M debris management project in Khartoum State (4 Nov 2026)"}]};</script>
+<script>
+/* The Architecture Institute - static build (single-file SPA, hash routing, localStorage state) */
+(function () {
+    'use strict';
+    var D = window.AI_DATA;
+    var LS_KEY = 'ai.state.v1';
+
+    function load() {
+        var base = { lang: 'ar', level: 1, checks: {}, ratings: {}, noteText: '' };
+        try {
+            var s = JSON.parse(localStorage.getItem(LS_KEY) || '{}');
+            for (var k in base) if (!(k in s)) s[k] = base[k];
+            return s;
+        } catch (e) { return base; }
+    }
+    var state = load();
+    function save() { try { localStorage.setItem(LS_KEY, JSON.stringify(state)); } catch (e) {} }
+
+    var filters = { subject: 'All', lvl: 'All' };
+    var searchQ = '';
+
+    function esc(s) {
+        return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
+            return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+        });
+    }
+    function tr(b) { return state.lang === 'ar' ? b.ar : b.en; }
+    function linkify(text) {
+        return esc(text).replace(/https?:\/\/[^\s<>&"]+/g, function (u) {
+            return '<a class="ext" href="' + u + '" target="_blank" rel="noopener">' + u.replace(/^https?:\/\//, '').replace(/\/$/, '') + '</a>';
+        });
+    }
+    function domain(href) { return href.replace(/^https?:\/\//, '').split('/')[0]; }
+    function dayLabel(iso) {
+        return new Date(iso + 'T00:00:00').toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' });
+    }
+
+    /* ---------- building blocks ---------- */
+    function group(label, heading, inner) {
+        return '<section class="g">' +
+            (label ? '<p class="gl">' + esc(label) + '</p>' : '') +
+            (heading ? '<h2 class="gh" dir="auto">' + esc(heading) + '</h2>' : '') +
+            inner + '</section>';
+    }
+    function callout(title, tone, bodyHtml) {
+        return '<div class="co co-' + tone + '"><p class="co-t">' + esc(title) + '</p><div class="co-b">' + bodyHtml + '</div></div>';
+    }
+    function facts(items) {
+        return '<dl class="facts">' + items.map(function (f) {
+            return '<div class="fact"><dt>' + esc(f.label) + '</dt><dd>' + esc(f.value) + '</dd></div>';
+        }).join('') + '</dl>';
+    }
+    function rows(items, opts) {
+        opts = opts || {};
+        return '<div class="rows">' + items.map(function (r, i) {
+            var num = opts.numbered ? (i + 1) : (r.number != null ? r.number : null);
+            return '<div class="row">' +
+                (num != null ? '<span class="num">' + esc(num) + '</span>' : '') +
+                '<span class="rbody"><span class="rname">' + esc(r.name) + '</span>' +
+                (r.detail ? '<span class="rdetail" dir="auto">' + esc(r.detail) + '</span>' : '') + '</span>' +
+                (r.value != null ? '<span dir="auto" class="val' + (r.valueKnown ? ' known' : '') + '">' + esc(r.value) + '</span>' : '') +
+                '</div>';
+        }).join('') + '</div>';
+    }
+    function numberedList(items) { return rows(items.map(function (x) { return { name: x }; }), { numbered: true }); }
+    function bullets(items) {
+        return '<ul class="bul">' + items.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul>';
+    }
+    function extLink(href, label) {
+        return '<p class="plink"><a class="ext" href="' + esc(href) + '" target="_blank" rel="noopener">' + esc(label) + '</a></p>';
+    }
+    function checks(items, withUrl) {
+        return '<div class="rows">' + items.map(function (it) {
+            var on = !!state.checks[it.id];
+            return '<label class="row check' + (on ? ' done' : '') + '">' +
+                '<input type="checkbox" data-check="' + esc(it.id) + '"' + (on ? ' checked' : '') + '>' +
+                '<span class="rbody"><span class="rname">' + esc(it.title) + '</span>' +
+                (it.detail ? '<span class="rdetail" dir="auto">' + esc(it.detail) + '</span>' : '') +
+                (withUrl && it.url ? '<a class="ext small" href="' + esc(it.url) + '" target="_blank" rel="noopener">' + esc(domain(it.url)) + '</a>' : '') +
+                '</span></label>';
+        }).join('') + '</div>';
+    }
+
+    /* ---------- UI strings ---------- */
+    var NAV = [
+        ['/', { ar: 'اللوحة', en: 'Dashboard' }],
+        ['/curriculum', { ar: 'المنهج', en: 'Curriculum' }],
+        ['/courses', { ar: 'المقررات', en: 'Courses' }],
+        ['/books', { ar: 'الكتب', en: 'Books' }],
+        ['/studio', { ar: 'الاستوديو', en: 'Studio' }],
+        ['/professor', { ar: 'الأستاذ', en: 'Professor' }],
+        ['/opportunities', { ar: 'الفرص', en: 'Opportunities' }],
+        ['/research', { ar: 'البحث', en: 'Research' }],
+        ['/tracker', { ar: 'المتابعة', en: 'Tracker' }],
+        ['/lesson', { ar: 'الدرس', en: 'Lesson' }],
+        ['/papers', { ar: 'الأبحاث', en: 'Papers' }],
+        ['/news', { ar: 'الأخبار', en: 'News' }],
+        ['/search', { ar: 'بحث', en: 'Search' }],
+        ['/sources', { ar: 'المصادر', en: 'Sources' }]
+    ];
+    function ar() { return state.lang === 'ar'; }
+
+    /* ---------- pages ---------- */
+    function pageDashboard() {
+        var lv = D.levels.find(function (l) { return l.n === state.level; }) || D.levels[0];
+        var levelCourses = D.courses.filter(function (c) { return c.levelIds.indexOf(lv.n) >= 0; });
+        var today = new Date();
+        var upcoming = D.events.map(function (e) { return { name: e.name, d: e.dateISO, href: e.href }; })
+            .concat(D.competitions.filter(function (c) { return c.deadlineISO; }).map(function (c) { return { name: c.name + ': registration deadline', d: c.deadlineISO, href: c.href }; }))
+            .filter(function (x) { return new Date(x.d + 'T00:00:00') >= new Date(today.toDateString()); })
+            .sort(function (a, b) { return a.d.localeCompare(b.d); });
+        var plan = ar()
+            ? [['٦٠ د', 'محاضرة أو قراءة من مقرر المستوى'], ['٦٠ د', 'رسم أو تطبيق (الاستوديو)'], ['٤٥ د', 'مصطلحات إنجليزية وقراءة'], ['٤٥ د', 'رياضيات أو رسم فني (الأساسيات)'], ['٣٠ د', 'مراجعة وملاحظات']]
+            : [['60 min', 'Lecture or reading from this level’s course'], ['60 min', 'Drawing or studio practice'], ['45 min', 'English terms and reading'], ['45 min', 'Mathematics or technical drawing (foundations)'], ['30 min', 'Review and notes']];
+        var lect = (levelCourses.length ? levelCourses : D.courses.filter(function (c) { return c.levelIds.length === 0; }).slice(0, 1)).slice(0, 2);
+
+        var h = '';
+        h += group(ar() ? 'مستواك الحالي' : 'Your current level', '', facts([
+            { label: ar() ? 'المستوى' : 'Level', value: lv.n + '. ' + tr(lv.title) },
+            { label: ar() ? 'المحور' : 'Focus', value: tr(lv.focus) },
+            { label: ar() ? 'المشروع' : 'Project', value: tr(lv.project) }
+        ]) + '<p class="fld"><label>' + (ar() ? 'اختاري المستوى' : 'Choose level') + ' <select id="levelSel">' +
+            D.levels.map(function (l) { return '<option value="' + l.n + '"' + (l.n === state.level ? ' selected' : '') + '>' + l.n + '</option>'; }).join('') +
+            '</select></label></p>');
+        h += group(ar() ? 'محاضرة اليوم' : 'Today’s lecture', '',
+            rows(lect.map(function (c) { return { number: c.id, name: c.title, detail: c.provider + '. ' + c.level }; })) +
+            lv.sources.map(function (s) { return extLink(s.href, s.label); }).join('') +
+            '<p>' + (ar() ? 'لا تُحتسب المشاهدة إنجازاً حتى تنتج ملاحظات أو تمريناً.' : 'Watching does not count as progress until it produces notes or an exercise.') + '</p>');
+        h += group(ar() ? 'خطة اليوم (حوالي أربع ساعات)' : 'Today’s plan (about four hours)', '',
+            rows(plan.map(function (p) { return { name: p[1], value: p[0], valueKnown: true }; })));
+        h += group(ar() ? 'واجبات اليوم' : 'Assignments', '', checks(D.assignments));
+        h += group(ar() ? 'تقوية الأساسيات' : 'Strengthen foundations', '',
+            '<p>' + (ar() ? 'قيّمي نفسك في صفحة المتابعة. ابدئي بأضعف أساس:' : 'Rate yourself on the Tracker page. Start with your weakest foundation:') + '</p>' +
+            rows(D.skills.slice(0, 3).map(function (x) { return { name: ar() ? x.ar : x.en, detail: x.prep }; })));
+        h += group(ar() ? 'مواعيد قادمة' : 'Coming up', '',
+            rows(upcoming.slice(0, 4).map(function (u) { return { name: u.name, value: dayLabel(u.d), valueKnown: true, detail: domain(u.href) }; })) +
+            '<p><a href="#/opportunities">' + (ar() ? 'كل المسابقات والفعاليات والفرص' : 'All competitions, events and opportunities') + '</a></p>');
+        return h;
+    }
+
+    function pageCurriculum() {
+        var h = group(ar() ? 'عشرة مستويات بالإتقان لا بالتقويم' : 'Ten levels, by mastery not calendar', '',
+            '<p>' + (ar()
+                ? 'مبني على صفحة «الجامعة المستقلة للعمارة» في Notion. برنامج دراسة ذاتية، لا يمنح درجة ولا اعتماداً أكاديمياً. '
+                : 'Built from your Notion page "Global Architecture University". An independent study programme. It gives no degree or accreditation. ') +
+            '<a class="ext" href="' + esc(D.notionCurriculum) + '" target="_blank" rel="noopener">Notion</a></p>' +
+            rows(D.levels.map(function (l) { return { number: l.n, name: tr(l.title), detail: tr(l.focus) }; })) +
+            group(ar() ? 'تتبع الإتقان' : 'Mastery tracker', '',
+                '<p>' + (ar() ? 'علّمي المستوى عند إتقانه. في هذه النسخة العامة يُحفظ التعليم على هذا الجهاز فقط.' : 'Tick a level when you master it. In this public copy the ticks save on this device only.') + '</p>' +
+                checks(D.levelChecks)));
+        D.levels.forEach(function (l) {
+            h += group((ar() ? 'المستوى' : 'Level') + ' ' + l.n, tr(l.title),
+                '<p>' + esc(tr(l.project)) + '</p>' +
+                l.sources.map(function (s) { return extLink(s.href, s.label); }).join(''));
+        });
+        h += callout(ar() ? 'حدود الإتقان (من Notion)' : 'Mastery bars (from your Notion plan)', 'note',
+            '<p>' + (ar() ? 'المقرر النظري ٧٠ من ١٠٠. الاستوديو ٧٥ من ١٠٠. تُعاد المشاريع غير المستوفية.' : 'Theory courses 70 out of 100. Studio 75 out of 100. Redo a project that misses its outputs.') + '</p>');
+        return group('', '', h);
+    }
+
+    function pageCourses() {
+        var subjects = ['All'];
+        D.courses.forEach(function (c) { if (subjects.indexOf(c.subject) < 0) subjects.push(c.subject); });
+        var shown = D.courses.filter(function (c) {
+            return (filters.subject === 'All' || c.subject === filters.subject) && (filters.lvl === 'All' || c.level === filters.lvl);
+        });
+        var h = group((ar() ? D.courses.length + ' مقرراً تم فحص روابطها ' : D.courses.length + ' courses, links checked ') + (ar() ? D.VERIFIED_AR : D.VERIFIED_ON), '',
+            '<div class="filters">' +
+            '<label>' + (ar() ? 'المستوى الدراسي' : 'Course level') + ' <select id="fLvl">' + ['All', 'Undergraduate', 'Graduate'].map(function (v) { return '<option' + (filters.lvl === v ? ' selected' : '') + '>' + v + '</option>'; }).join('') + '</select></label>' +
+            '<label>' + (ar() ? 'الموضوع' : 'Subject') + ' <select id="fSub">' + subjects.map(function (v) { return '<option' + (filters.subject === v ? ' selected' : '') + '>' + esc(v) + '</option>'; }).join('') + '</select></label>' +
+            '</div>' +
+            rows(shown.map(function (c) { return { number: c.id, name: c.title, detail: c.provider + '. ' + c.level + '. ' + c.subject, value: c.cost === 'Free' ? 'Free' : null, valueKnown: true }; })) +
+            (shown.length === 0 ? '<p>' + (ar() ? 'لا نتائج. غيّري الفلتر.' : 'No match. Change a filter.') + '</p>' : ''));
+        shown.forEach(function (c) {
+            h += group('#' + c.id + '  ' + c.provider, c.title, facts([
+                { label: 'Access', value: c.access },
+                { label: 'Cost', value: c.cost },
+                { label: 'Level', value: c.level },
+                { label: 'Source quality', value: c.quality + '. ' + (c.checked === 'ok' ? 'Link opened ' + D.VERIFIED_ON : 'Link not machine-verified') },
+                { label: 'Note', value: c.note }
+            ]) + extLink(c.href, ar() ? 'صفحة المقرر' : 'Open course page'));
+        });
+        h += callout(ar() ? 'ما لم يُسجَّل بعد' : 'Not recorded yet', 'warning',
+            '<p>' + (ar() ? 'المدرّسون، المدة، المتطلبات السابقة والمخرجات لم تُقرأ بعد لكل مقرر. لن أضع قيمة لم أقرأها.' : 'Instructors, duration, prerequisites and learning outcomes are not filled in for each course yet. I will not enter values I have not read.') + '</p>');
+        return h;
+    }
+
+    function pageBooks() {
+        var h = group(ar() ? 'القراءة الأساسية' : 'Core reading', '',
+            '<p>' + (ar()
+                ? 'القائمة من صفحتك في Notion. سنة النشر والناشر لم يُتحقق منهما بعد، لذلك لم أدرجهما. لا نسخ مقرصنة هنا: استعيري من مكتبة أو اشتري أو استخدمي الإعارة القانونية.'
+                : 'List taken from your Notion page. Publication year and publisher are not verified yet, so they are left out. No pirated copies: borrow from a library, buy, or use legal lending.') + '</p>' +
+            rows(D.books.map(function (b) { return { number: b.id, name: b.title, detail: b.author + '. ' + b.group }; })));
+        D.books.forEach(function (b) {
+            h += group('#' + b.id + '  ' + b.group, b.title, facts([
+                { label: 'Author', value: b.author },
+                { label: 'Subject', value: b.subject },
+                { label: 'Why it matters', value: b.why },
+                { label: 'Legal access', value: b.access }
+            ]));
+        });
+        h += group(ar() ? 'كتب ومجلات مفتوحة' : 'Open books and journals', '',
+            rows(D.openBookSources.map(function (s) { return { name: s.label, detail: s.note, value: s.checked === 'ok' ? 'Opened' : 'Check', valueKnown: s.checked === 'ok' }; })) +
+            D.openBookSources.map(function (s) { return extLink(s.href, s.label); }).join(''));
+        h += group(ar() ? 'برنامج القراءة' : 'Reading tracker', '',
+            '<p>' + (ar() ? 'علّمي ما قرأتِ. في هذه النسخة يُحفظ التعليم على هذا الجهاز فقط.' : 'Tick what you finish. In this copy the ticks save on this device only.') + '</p>' +
+            checks(D.reading));
+        h += group(ar() ? 'دفتر المعرفة' : 'Knowledge notebook', '',
+            '<p>' + esc(D.notes.length ? D.notes[0].detail : '') + '</p>' +
+            '<textarea id="noteText" rows="4" placeholder="' + (ar() ? 'اكتبي ما تعلمته اليوم… (يُحفظ على هذا الجهاز)' : 'Write what you learned today… (saved on this device)') + '">' + esc(state.noteText) + '</textarea>');
+        return h;
+    }
+
+    function pageStudio() {
+        var h = group(ar() ? 'مدرسة الرسم' : 'Drawing school', '',
+            '<p>' + (ar() ? 'ثمانية أسابيع أولى مبنية على مشاريع المستويين ١ و٢. الاتجاه: ساعة يومياً للرسم، وتسليم أسبوعي.' : 'A first eight weeks built from the Level 1 and Level 2 projects. One hour of drawing a day and one weekly submission.') + '</p>' +
+            rows(D.weeklyDrawing.map(function (w) { return { number: w.w, name: ar() ? w.ar : w.en }; })));
+        var free = D.sites.filter(function (s) { return s.kind.indexOf('Free') === 0; });
+        h += group(ar() ? 'أدوات مجانية' : 'Free tools', '',
+            rows(free.map(function (s) { return { name: s.name, detail: s.kind + '. ' + s.use }; })) +
+            free.map(function (s) { return extLink(s.href, s.name); }).join(''));
+        h += group(ar() ? 'تسليمات الاستوديو' : 'Studio submissions', '',
+            '<p>' + (ar() ? 'أرسلي صورة كل تسليم في المحادثة ليراجعها الناقد. سجل التسليمات الكامل في النسخة الخاصة.' : 'Send each submission image in the chat so the critic can review it. The full submissions log lives in the private version.') + '</p>');
+        return h;
+    }
+
+    function pageProfessor() {
+        var labels = [
+            ['question', { ar: 'سؤال', en: 'Question' }],
+            ['explain', { ar: 'شرح فصل', en: 'Explain a chapter' }],
+            ['exam', { ar: 'امتحان شفهي', en: 'Oral exam' }],
+            ['review', { ar: 'مراجعة إجابة مكتوبة', en: 'Review written answer' }],
+            ['critique', { ar: 'نقد تصميم', en: 'Studio critique' }]
+        ];
+        var h = group(ar() ? 'الأستاذ والناقد' : 'Professor and critic', '',
+            callout(ar() ? 'كيف يعمل فعلاً' : 'How it really works', 'note',
+                '<p>' + (ar()
+                    ? 'لا يعمل الأستاذ داخل هذه الصفحة. اكتبي طلبك هنا، انسخيه، وأرسليه في المحادثة، والرد يصلك هناك. الناقد المعماري يقدّم نقداً صريحاً يتحدى القرارات ولا يكتفي بالمديح، ويقارن بأمثلة حين يمكن.'
+                    : 'The professor does not run inside this page. Write your request here, copy it, and send it in the chat; the reply arrives there. The studio critic gives direct critique, challenges decisions and does not just praise, and compares with precedents where possible.') + '</p>') +
+            '<p class="fld"><label>' + (ar() ? 'نوع الطلب' : 'Request type') + ' <select id="profMode">' +
+            labels.map(function (l) { return '<option value="' + l[0] + '">' + esc(l[1][state.lang]) + '</option>'; }).join('') + '</select></label></p>' +
+            '<textarea id="profText" rows="5" placeholder="' + (ar() ? 'اكتبي سؤالك أو إجابتك' : 'Write your question or answer') + '"></textarea>' +
+            '<p><button class="btn" id="profCopy">' + (ar() ? 'انسخي الطلب' : 'Copy request') + '</button> <span class="hint" id="profMsg"></span></p>' +
+            '<p>' + (ar() ? 'الرد يصل في محادثتك، لا في هذه الصفحة. للصور والمخططات أرسليها في المحادثة مباشرة.' : 'The reply arrives in your chat, not on this page. For sketches and plans, send the images in the chat directly.') + '</p>');
+        h += group(ar() ? 'معايير نقد الاستوديو' : 'Studio critique rubric', '',
+            numberedList(['Concept: is there one clear idea and does the plan serve it?', 'Site and climate: sun, wind, access, context', 'Space and circulation: sequence, scale, thresholds', 'Structure and construction logic', 'Drawing quality: line weight, scale, consistency between plan, section and model', 'Presentation: hierarchy, legibility, argument']));
+        return h;
+    }
+
+    function pageOpportunities() {
+        var now = new Date(new Date().toDateString());
+        var h = group(ar() ? 'الفرص المهنية' : 'Professional opportunities', '',
+            callout(ar() ? 'قاعدة' : 'Rule', 'warning',
+                '<p>' + (ar() ? 'لا أدرج فرصة تطوع أو تدريب دون فتح صفحتها الرسمية والتحقق من شروطها. ما لا ينطبق على مستواك مكتوب صراحة.' : 'I list nothing without opening its page and reading its terms. What does not fit your level is stated plainly.') + '</p>'));
+        D.opportunities.forEach(function (o) {
+            h += group('#' + o.id + '  ' + o.org, o.name, facts([
+                { label: 'Status', value: o.status },
+                { label: 'Your level', value: o.level },
+                { label: 'Notes', value: o.note }
+            ]) + extLink(o.href, ar() ? 'الصفحة الرسمية' : 'Open source page'));
+        });
+        h += group(ar() ? 'المسابقات' : 'Competitions', '', '');
+        D.competitions.forEach(function (c) {
+            h += group('#' + c.id + '  ' + c.organizer, c.name, facts([
+                { label: 'Dates', value: c.dates },
+                { label: 'Eligibility', value: c.eligibility },
+                { label: 'Why it fits', value: c.fit },
+                { label: 'Checked', value: c.checked }
+            ]) + extLink(c.href, ar() ? 'الصفحة الرسمية' : 'Official page'));
+        });
+        h += group(ar() ? 'الفعاليات' : 'Events', '',
+            rows(D.events.map(function (e) { return { number: e.id, name: e.name, detail: e.city + '. ' + e.note, value: e.dateText, valueKnown: new Date(e.dateISO + 'T00:00:00') >= now }; })) +
+            D.events.map(function (e) { return extLink(e.href, e.name); }).join('') +
+            '<p>' + (ar() ? 'الرسوم والخصومات الطلابية والمنح لم تُقرأ بعد. راجعي صفحة كل فعالية.' : 'Fees, student discounts and travel grants are not read yet. Check each event page.') + '</p>');
+        h += group(ar() ? 'جدول المواعيد' : 'Deadlines', '', checks(D.deadlines, true));
+        return h;
+    }
+
+    function pageResearch() {
+        var tracks = [
+            { k: 'A', t: { ar: 'العمارة والمدن السودانية', en: 'Sudanese architecture and cities' }, d: { ar: 'تطور الخرطوم، الإسكان، العمارة النوبية، الواجهة النهرية، حيازة الأراضي، التحضر غير الرسمي، الحرارة والغبار، إعادة الإعمار', en: 'Khartoum, housing, Nubian architecture, riverfront, land tenure, informal urbanisation, heat and dust, reconstruction' } },
+            { k: 'B', t: { ar: 'العمارة الإسلامية والأفريقية', en: 'Islamic and African architecture' }, d: { ar: 'المناخ، التقاليد الفراغية، المواد، المورفولوجيا الحضرية، إعادة التفسير المعاصر', en: 'Climate adaptation, spatial traditions, materials, urban morphology, contemporary reinterpretation' } },
+            { k: 'C', t: { ar: 'العمارة الإنسانية', en: 'Humanitarian architecture' }, d: { ar: 'السودان، غزة، اليمن، النزوح، السكن الطارئ، إعادة الإعمار بقيادة المجتمع', en: 'Sudan, Gaza, Yemen, displacement, emergency housing, community-led reconstruction' } }
+        ];
+        return group(ar() ? 'معهدي البحثي' : 'My research institute', '',
+            callout(ar() ? 'حالة المصادر' : 'Source status', 'warning',
+                '<p>' + (ar() ? 'المسارات مبنية على قائمتك. أُضيفت سبع أوراق بأرقام DOI في صفحة الأبحاث، وسؤال البحث والمنهجية والنتائج لم تُقرأ بعد. مصادر السودان السودانية المتخصصة مرحلة تالية.' : 'Tracks come from your list. Seven DOI papers are listed on the Papers page; research question, methods and findings are not read yet. Dedicated Sudan sources are a next phase.') + '</p>') +
+            rows(tracks.map(function (t) { return { name: t.k + '. ' + tr(t.t), detail: tr(t.d) }; })) +
+            '<p>' + (ar() ? 'مسار الدراسة المقترح في المستوى ٩: الإسكان المتكيف مع المناخ والخصوصية والثقافة المحلية في السودان.' : 'Suggested Level 9 study: housing adapted to climate, privacy and local culture in Sudan.') + '</p>');
+    }
+
+    function pageTracker() {
+        var h = group(ar() ? 'الكفاءات' : 'Competencies', '',
+            '<p>' + (ar() ? 'قيّمي نفسك بصدق من ١ إلى ٥. في هذه النسخة يُحفظ التقييم على هذا الجهاز فقط.' : 'Rate yourself honestly from 1 to 5. In this copy ratings save on this device only.') + '</p>' +
+            '<div class="rows">' + D.skills.map(function (s) {
+                var cur = state.ratings[s.id] || '';
+                return '<div class="row"><span class="rbody"><span class="rname">' + esc(ar() ? s.ar : s.en) + '</span>' +
+                    '<span class="rdetail" dir="auto">' + esc(s.prep) + '</span></span>' +
+                    '<select class="rating" data-rating="' + esc(s.id) + '">' +
+                    '<option value="">–</option>' + [1, 2, 3, 4, 5].map(function (n) { return '<option' + (String(n) === String(cur) ? ' selected' : '') + '>' + n + '</option>'; }).join('') +
+                    '</select></div>';
+            }).join('') + '</div>');
+        h += group(ar() ? 'مستويات مُتقَنة' : 'Levels mastered', '', checks(D.levelChecks));
+        return h;
+    }
+
+    function pageLesson() {
+        var SRC = 'https://ocw.mit.edu/courses/4-111-introduction-to-architecture-environmental-design-spring-2014/';
+        var terms = [
+            ['Scale', 'المقياس', 'العلاقة بين حجم الشيء وحجم شيء آخر نقيس به، مثل جسم الإنسان أو الخريطة.'],
+            ['Human scale', 'المقياس الإنساني', 'تناسب أبعاد المكان مع جسم الإنسان وحركته.'],
+            ['Proportion', 'النسب', 'علاقة الأبعاد ببعضها داخل الشيء الواحد، مثل الطول إلى العرض.'],
+            ['Rhythm', 'الإيقاع', 'تكرار عنصر بانتظام أو بتغيّر مقصود، مثل الأعمدة أو النوافذ.'],
+            ['Transparency', 'الشفافية', 'ما يُرى عبر الحاجز أو يُحجب، في الضوء والمادة والفراغ.'],
+            ['Object and void', 'الكتلة والفراغ', 'الجسم المصمت وما يحيط به أو يتخلله من فراغ.'],
+            ['Design intent', 'قصد التصميم', 'الفكرة التي تريدين أن يقولها التصميم. تُقيَّم وضوحها في المقرر.'],
+            ['Craft', 'الإتقان الحرفي', 'جودة تنفيذ الرسم أو الماكيت.']
+        ];
+        var h = group('الدرس الأول', 'ما هي العمارة، وما هو مقياس الإنسان؟',
+            callout('مصدر هذا الدرس', 'note',
+                '<p>مبني على صفحة المقرر وخطته الدراسية (Syllabus) وصفحة التكليفات في MIT OpenCourseWare، المقرر 4.111، قرأتها في ٢٦ نوفمبر ٢٠٢٦. الشرح بالعربية كتبته أنا، وهو ليس ترجمة رسمية ولا صادراً عن MIT. لم أقرأ ملفات PDF للتكليفات نفسها: افتحيها من الرابط. <a class="ext" href="' + SRC + '" target="_blank" rel="noopener">صفحة المقرر</a></p>') +
+            '<p>ساعة ونصف تقريباً للدرس، ثم ٤٥ دقيقة للتمرين.</p>');
+        h += group('ماذا يقول المقرر عن نفسه', '',
+            '<p>وصف المقرر: أساس لتصميم البيئة من مقياس الشيء إلى المبنى إلى الإقليم الأوسع. تُدرس العمارة والعمران والمناظر الطبيعية في سياق الفنون والعلوم. المطلوب من الطالب تطوير مهارات التفكير والتحليل والتمثيل الفراغي ومنهجيات التصميم.</p>' +
+            '<p class="h2">أهداف المقرر في الخطة الدراسية</p>' +
+            numberedList(['التعرف على الثقافة المعمارية المعاصرة.', 'التعرف على الإسقاط عبر المقاييس المختلفة.', 'تطوير مهارات حل المشكلات النقدية بمنهجيات التصميم المعماري.', 'التعرف على أدوات ومواد التعليم المعماري.', 'تطوير مهارات الحديث والعرض أمام الآخرين.']) +
+            facts([
+                { label: 'المحاضرات', value: 'جلسة أسبوعية، ساعة ونصف' },
+                { label: 'الاستوديو', value: 'جلسة أسبوعية ساعة ونصف وجلسة أسبوعية ثلاث ساعات' },
+                { label: 'التقييم', value: 'إنجاز التمارين في مواعيدها ٤٠٪. جودة التنفيذ ٣٠٪. وضوح قصد التصميم ٢٠٪. المشاركة ١٠٪' },
+                { label: 'التمارين المنشورة', value: 'التمرين ١: المقياس الإنساني، النسب والإيقاع. التمرين ٢: المقياس الإنساني، الشفافية. التمرين ٣: مقياس العمارة، الحركة التكتونية' }
+            ]));
+        h += group('الشرح (بقلم المنصة)', 'لماذا نبدأ بمقياس الإنسان؟',
+            '<p>العمارة تُصمَّم لتُستعمل بالجسد. الباب يناسب كتفين، والدرجة تناسب خطوة، والطاولة تناسب كوعاً مرتاحاً. حين نغيّر المقياس نغيّر الإحساس بالمكان: سقف منخفض يعطي شعوراً بالحماية، وسقف عالٍ يعطي شعوراً بالمهابة أو الضياع.</p>' +
+            '<p>يتحدث المقرر عن ثلاثة مقاييس: الشيء، المبنى، الإقليم. ابدئي بالأصغر. افهمي كيف يقيس الجسد الأشياء، ثم انتقلي إلى الغرفة، ثم الشارع، ثم الحي.</p>' +
+            '<p>النسب والإيقاع أدوات للتحكم في هذا الإحساس. النسب تحدد شكل الشيء الواحد. الإيقاع يحدد كيف يتكرر العنصر عبر الواجهة أو الممر. أما الشفافية فهي ما يسمح به الحاجز من ضوء ونظر.</p>');
+        h += group('المصطلحات بالعربية والإنجليزية', '',
+            rows(terms.map(function (t) { return { name: t[0] + '  =  ' + t[1], detail: t[2] }; })) +
+            '<p>اكتبي كل مصطلح في دفتر المعرفة مع رسم صغير بجانبه. هذا هو التمرين اللغوي لهذا اليوم.</p>');
+        h += group('تمرين اليوم (تكييف مني، ليس تكليف MIT)', '',
+            numberedList(['قيسي خمسة أشياء في بيتك: ارتفاع الباب، ارتفاع الدرجة، ارتفاع الطاولة، ارتفاع حافة النافذة، ارتفاع السقف.', 'قيسي من جسمك: طولك، امتداد ذراعيك، طول خطوتك، ارتفاع كوعك عن الأرض.', 'قارني كل شيء بجزء من جسمك. مثال: ارتفاع الطاولة تقريباً عند كوعك. اكتبي جملة واحدة لكل مقارنة.', 'ارسمي ثلاثة منها في صفحة واحدة بمقياس واحد، ومعها شكل بسيط لجسمك.', 'اكتبي ثلاثة مصطلحات من الجدول واستعمليها في جملة إنجليزية بسيطة.']) +
+            '<p>صوّري الصفحة وأرسليها في المحادثة. سأعطيك نقداً صريحاً: ماذا نجح، وماذا ضعف ولماذا، وماذا تغيّرين.</p>');
+        h += group('أسئلة للمراجعة والامتحان الشفهي', '',
+            numberedList(['ما المقاييس الثلاثة التي يذكرها وصف المقرر؟', 'لماذا نقيس الأشياء بجسد الإنسان في بداية دراسة العمارة؟', 'اشرحي الفرق بين النسب والإيقاع بمثال من بيتك.', 'ما معنى قصد التصميم، ولماذا يخصص له المقرر ٢٠٪ من التقييم؟', 'كيف تغيّر الشفافية إحساسك بغرفة؟ أعطي مثالاً.']) +
+            '<p>أرسلي إجاباتك المكتوبة من صفحة الأستاذ ليراجعها وتتلقي شرحاً للأخطاء.</p>');
+        h += group('الخطوة التالية', '',
+            bullets(['افتحي تكليفات التمرين ١ من صفحة التكليفات في المقرر واقرئيها بالإنجليزية.', 'سجّلي التسليم في صفحة الاستوديو.', 'علّمي المصطلحات الجديدة في دفتر المعرفة.']) +
+            extLink(SRC + 'pages/assignments/', 'تكليفات MIT 4.111') + extLink(SRC + 'pages/syllabus/', 'الخطة الدراسية'));
+        return h;
+    }
+
+    function pagePapers() {
+        var h = group((ar() ? D.papers.length + ' أوراق بحثية بأرقام DOI' : D.papers.length + ' papers with DOIs'), '',
+            callout(ar() ? 'ما تحقّقت منه وما لا' : 'What is verified and what is not', 'warning',
+                '<p>' + (ar()
+                    ? 'العنوان والمؤلفون والسنة والمجلة والـ DOI من قاعدة Crossref بتاريخ ٢٦ نوفمبر ٢٠٢٦. الملخص كما يوفره الناشر وقد يكون فارغاً. لم أقرأ الأوراق كاملة، فلا توجد بعد سؤال بحث أو منهجية أو نتائج أو حدود. وضع الإتاحة المجانية لم يُفحص: افتحي رابط DOI.'
+                    : 'Title, authors, year, journal and DOI come from Crossref, fetched 26 Nov 2026. The abstract is as the publisher supplied it and may be empty. I have not read the full papers, so research question, methodology, findings and limitations are not filled in yet. Free full-text status is not checked: open the DOI link.') + '</p>'));
+        D.papers.forEach(function (p, i) {
+            h += group('#' + (i + 1) + '  ' + p.year + '  ' + p.journal, p.title, facts([
+                { label: 'Authors', value: p.authors },
+                { label: 'DOI', value: p.doi },
+                { label: 'Relevance', value: p.relevance },
+                { label: 'Abstract (Crossref)', value: p.abstract || 'Not supplied by the publisher record' },
+                { label: 'Not yet read', value: 'Research question, methodology, findings, limitations' }
+            ]) + extLink('https://doi.org/' + p.doi, 'Open via DOI'));
+        });
+        return h;
+    }
+
+    function pageNews() {
+        var items = D.news.filter(function (n) { return n.id !== 'news-note'; });
+        var note = D.news.find(function (n) { return n.id === 'news-note'; });
+        var h = group(ar() ? 'النشرة' : 'Briefing', '',
+            callout(ar() ? 'كيف تُحدَّث' : 'How it updates', 'note',
+                '<p>' + (ar()
+                    ? 'أحدّث هذه القائمة مرة كل أسبوع وأضيف أخباراً من مصادر فتحتُها، بتاريخ النشر والمنطقة والرابط. هذه ليست خلاصة حية. الأولوية للأحداث المهمة لا للأخبار الصغيرة.'
+                    : 'I refresh this list once a week and add items from sources I opened, with publication date, region and link. It is not a live feed. Significant developments come first, not trivia.') + '</p>'));
+        items.slice().reverse().forEach(function (n) {
+            h += group('', n.title, '<p class="news-d">' + linkify(n.detail || '') + '</p>');
+        });
+        if (note) h += callout(note.title, 'warning', '<p>' + linkify(note.detail || '') + '</p>');
+        return h;
+    }
+
+    function pageSearch() {
+        var items = D.courses.map(function (c) { return { kind: 'Course', name: c.title, detail: c.provider + '. ' + c.subject, href: c.href }; })
+            .concat(D.books.map(function (b) { return { kind: 'Book', name: b.title, detail: b.author + '. ' + b.subject, href: '' }; }))
+            .concat(D.sites.map(function (s) { return { kind: 'Site', name: s.name, detail: s.kind + '. ' + s.use, href: s.href }; }))
+            .concat(D.competitions.map(function (c) { return { kind: 'Competition', name: c.name, detail: c.organizer, href: c.href }; }))
+            .concat(D.events.map(function (e) { return { kind: 'Event', name: e.name, detail: e.city + '. ' + e.dateText, href: e.href }; }))
+            .concat(D.levels.map(function (l) { return { kind: 'Level', name: l.n + '. ' + l.title.en, detail: l.focus.en, href: '' }; }));
+        return group(ar() ? 'بحث في المكتبة' : 'Search the library', '',
+            '<p class="fld"><input type="search" id="q" placeholder="' + (ar() ? 'ابحثي (بالإنجليزية)' : 'Search') + '" value="' + esc(searchQ) + '"></p>' +
+            '<div id="qres"></div>');
+    }
+    function renderSearchResults() {
+        var items = D.courses.map(function (c) { return { kind: 'Course', name: c.title, detail: c.provider + '. ' + c.subject, href: c.href }; })
+            .concat(D.books.map(function (b) { return { kind: 'Book', name: b.title, detail: b.author + '. ' + b.subject, href: '' }; }))
+            .concat(D.sites.map(function (s) { return { kind: 'Site', name: s.name, detail: s.kind + '. ' + s.use, href: s.href }; }))
+            .concat(D.competitions.map(function (c) { return { kind: 'Competition', name: c.name, detail: c.organizer, href: c.href }; }))
+            .concat(D.events.map(function (e) { return { kind: 'Event', name: e.name, detail: e.city + '. ' + e.dateText, href: e.href }; }))
+            .concat(D.levels.map(function (l) { return { kind: 'Level', name: l.n + '. ' + l.title.en, detail: l.focus.en, href: '' }; }));
+        var needle = searchQ.trim().toLowerCase();
+        var box = document.getElementById('qres');
+        if (!box) return;
+        if (!needle) { box.innerHTML = ''; return; }
+        var res = items.filter(function (i) { return (i.name + ' ' + i.detail).toLowerCase().indexOf(needle) >= 0; }).slice(0, 30);
+        box.innerHTML = (res.length === 0 ? '<p>' + (ar() ? 'لا نتائج.' : 'No results.') + '</p>' :
+            rows(res.map(function (r) { return { name: r.name, detail: r.detail, value: r.kind }; })) +
+            res.filter(function (r) { return r.href; }).map(function (r) { return extLink(r.href, r.name); }).join(''));
+    }
+
+    function pageSources() {
+        var h = group(ar() ? 'جودة المصادر' : 'Source quality labels', '',
+            rows([
+                { name: 'A', detail: 'Official institutional source' },
+                { name: 'B', detail: 'Peer-reviewed research' },
+                { name: 'C', detail: 'Established professional publication' },
+                { name: 'D', detail: 'Credible educational provider' },
+                { name: 'E', detail: 'Community or user-generated resource' }
+            ]) +
+            '<p>' + (ar() ? 'روابط تحققت منها في ' + D.VERIFIED_AR + '. «Opened» تعني أن الرابط أجاب. «Not machine-verified» تعني أن الموقع رفض الفحص الآلي، فافتحيه بنفسك.' : 'Links checked ' + D.VERIFIED_ON + '. "Opened" means the URL answered. "Not machine-verified" means the site refused an automated check, so open it yourself.') + '</p>');
+        h += group(ar() ? 'مواقع ومنصات' : 'Websites and platforms', '',
+            rows(D.sites.map(function (s) { return { name: s.name, detail: s.kind + '. ' + s.use, value: s.quality }; })) +
+            D.sites.map(function (s) { return extLink(s.href, s.name); }).join(''));
+        h += group(ar() ? 'من Notion' : 'From your Notion', '',
+            D.notionLinks.map(function (n) { return extLink(n.href, n.label); }).join('') +
+            '<p>' + (ar() ? 'قنوات تيليجرام في Notion مصادر اكتشاف فقط وليست اعتماداً أكاديمياً، ولم أدرجها هنا.' : 'Telegram channels in your Notion are discovery leads only, not academic sources, so none are listed here.') + '</p>');
+        h += group(ar() ? 'حدود الموقع الحالية' : 'Current limits of this site', '',
+            rows([
+                { name: ar() ? 'الأخبار تحديث يدوي أسبوعي بعناصر مُتحقق منها، وليست خلاصة حية' : 'News is a weekly manual refresh with verified items, not a live feed' },
+                { name: ar() ? 'هذه النسخة العامة الثابتة: التعليمات والتقييمات والملاحظات تُحفظ على جهازك فقط. النسخة الخاصة المتزامنة على كل الأجهزة منفصلة' : 'This is the public static copy: ticks, ratings and notes save on this device only. The private synced version is separate' },
+                { name: ar() ? 'درس عربي مكتوب واحد حتى الآن؛ الدروس الصوتية تُنتج على حدة وليست على هذا الموقع بعد' : 'One written Arabic lesson so far; audio lessons are produced separately and are not on this site yet' },
+                { name: ar() ? 'سبع أوراق بأرقام DOI؛ سؤال البحث والمنهجية والنتائج لم تُقرأ بعد' : 'Seven papers listed with DOIs; research question, methods and findings are not read yet' },
+                { name: ar() ? 'أسماء المدرسين والمدد والمتطلبات السابقة ليست مسجلة لكل مقرر' : 'Course instructors, durations and prerequisites are not filled for every course' }
+            ]));
+        return h;
+    }
+
+    /* ---------- shell ---------- */
+    var ROUTES = {
+        '/': pageDashboard,
+        '/curriculum': pageCurriculum,
+        '/courses': pageCourses,
+        '/books': pageBooks,
+        '/studio': pageStudio,
+        '/professor': pageProfessor,
+        '/opportunities': pageOpportunities,
+        '/research': pageResearch,
+        '/tracker': pageTracker,
+        '/lesson': pageLesson,
+        '/papers': pagePapers,
+        '/news': pageNews,
+        '/search': pageSearch,
+        '/sources': pageSources
+    };
+
+    function path() {
+        var h = location.hash.replace(/^#/, '');
+        return ROUTES[h] ? h : '/';
+    }
+
+    function render() {
+        document.documentElement.lang = state.lang;
+        document.documentElement.dir = ar() ? 'rtl' : 'ltr';
+        var p = path();
+        var header =
+            '<header>' +
+            '<h1>' + (ar() ? 'معهد العمارة' : 'The Architecture Institute') + '</h1>' +
+            '<p class="intro">' + (ar()
+                ? 'جامعتك الخاصة المفتوحة: منهج من عشرة مستويات، مقررات وكتب تم فحص روابطها، مدرسة رسم، ومسابقات وفرص تم التحقق من شروطها.'
+                : 'Your private open university: a ten-level curriculum, courses and books with checked links, a drawing school, and competitions and opportunities with verified terms.') + '</p>' +
+            '<p class="fact">' + (ar() ? 'النسخة الأولى. روابط فُحصت ' + D.VERIFIED_AR : 'Version 1. Links checked ' + D.VERIFIED_ON) + '</p>' +
+            '<div class="langsw" role="group" aria-label="Language">' +
+            '<button class="langbtn' + (ar() ? ' on' : '') + '" data-lang="ar">العربية</button>' +
+            '<button class="langbtn' + (!ar() ? ' on' : '') + '" data-lang="en">English</button>' +
+            '</div>' +
+            '<nav class="ai-nav" aria-label="Sections">' +
+            NAV.map(function (n) {
+                return '<a href="#' + n[0] + '"' + (n[0] === p ? ' aria-current="page"' : '') + '>' + esc(n[1][state.lang]) + '</a>';
+            }).join('') +
+            '</nav></header>';
+        var footer = '<footer><p>' + (ar()
+            ? 'برنامج دراسة ذاتية، لا يمنح درجة أو اعتماداً. لا شيء يُرسل أو يُنشر باسمك من هذه الصفحة.'
+            : 'An independent study programme. It gives no degree or accreditation. Nothing is sent or published in your name from this page.') + '</p></footer>';
+        document.getElementById('app').innerHTML = header + '<main>' + ROUTES[p]() + '</main>' + footer;
+        bind();
+        if (p === '/search') renderSearchResults();
+        window.scrollTo(0, 0);
+    }
+
+    function bind() {
+        Array.prototype.forEach.call(document.querySelectorAll('[data-check]'), function (el) {
+            el.addEventListener('change', function () {
+                state.checks[el.getAttribute('data-check')] = el.checked;
+                save();
+                el.closest('.check').classList.toggle('done', el.checked);
+            });
+        });
+        Array.prototype.forEach.call(document.querySelectorAll('[data-rating]'), function (el) {
+            el.addEventListener('change', function () {
+                state.ratings[el.getAttribute('data-rating')] = el.value;
+                save();
+            });
+        });
+        Array.prototype.forEach.call(document.querySelectorAll('.langbtn'), function (el) {
+            el.addEventListener('click', function () {
+                state.lang = el.getAttribute('data-lang');
+                save();
+                render();
+            });
+        });
+        var levelSel = document.getElementById('levelSel');
+        if (levelSel) levelSel.addEventListener('change', function () { state.level = Number(levelSel.value); save(); render(); });
+        var fLvl = document.getElementById('fLvl');
+        if (fLvl) fLvl.addEventListener('change', function () { filters.lvl = fLvl.value; render(); });
+        var fSub = document.getElementById('fSub');
+        if (fSub) fSub.addEventListener('change', function () { filters.subject = fSub.value; render(); });
+        var q = document.getElementById('q');
+        if (q) q.addEventListener('input', function () { searchQ = q.value; renderSearchResults(); });
+        var nt = document.getElementById('noteText');
+        if (nt) nt.addEventListener('input', function () { state.noteText = nt.value; save(); });
+        var pc = document.getElementById('profCopy');
+        if (pc) pc.addEventListener('click', function () {
+            var modeSel = document.getElementById('profMode');
+            var txt = document.getElementById('profText');
+            var msg = document.getElementById('profMsg');
+            var modeLabel = modeSel.options[modeSel.selectedIndex].text;
+            var body = '[Architecture Institute - ' + modeLabel + ' - Level ' + state.level + ']\n' + txt.value;
+            function done(ok) { msg.textContent = ok ? (ar() ? 'نُسخ. أرسليه في المحادثة.' : 'Copied. Send it in the chat.') : (ar() ? 'حددي النص وانسخيه يدوياً.' : 'Select the text and copy it manually.'); }
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+                navigator.clipboard.writeText(body).then(function () { done(true); }, function () { done(false); });
+            } else { txt.focus(); txt.select(); try { done(document.execCommand('copy')); } catch (e) { done(false); } }
+        });
+    }
+
+    window.addEventListener('hashchange', render);
+    render();
+})();
+
+</script>
+</body>
+</html>
